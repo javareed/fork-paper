@@ -41,7 +41,6 @@ public final class ChunkRequests {
 
   public CompletableFuture<Boolean> request(
       World world, ChunkPos pos, Source source, boolean generate) {
-    remaining--;
     var key = new Request(world.getUID(), pos, generate);
     var shared = pending.get(key);
     if (shared != null) return shared;
@@ -50,8 +49,9 @@ public final class ChunkRequests {
       return CompletableFuture.completedFuture(true);
     }
 
+    remaining--;
     var result = new CompletableFuture<Boolean>();
-    // paper can complete inline
+    // paper can finish this call inline
     pending.put(key, result);
     try {
       world

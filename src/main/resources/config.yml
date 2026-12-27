@@ -1,12 +1,12 @@
 # fixed thread counts in paper take priority
 adaptive-workers: true
 adaptive-io: true
-max-in-flight: 48
+max-in-flight: 96
 online-generation-limit: 12
-starts-per-tick: 32
-dispatch-micros: 900
+starts-per-tick: 48
+dispatch-micros: 1200
 tick-budget-ms: 25
-strip-width: 16
+strip-width: 24
 warm-entity-types: true
 
 flight:
