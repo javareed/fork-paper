@@ -9,8 +9,12 @@ tick-budget-ms: 25
 strip-width: 24
 warm-entity-types: true
 
+# set generate to false to stick to existing chunks
+walking:
+  enabled: true
+  generate: true
+
 flight:
   enabled: true
-  # turn off to only load existing chunks
   generate: true
   depth: 3

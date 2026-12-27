@@ -1,14 +1,22 @@
 # Fork
 
-Fork loads chunks ahead of fast elytra flights and can generate a world while nobody’s online.
+Fork loads chunks ahead of you when you walk, sprint or fly with an elytra.
 
-Build with Java 25 using `./gradlew build` or `gradlew.bat build`. Drop `build/libs/fork-0.1.0.jar` into `plugins/` on Paper 26.3 and restart. Elytra preloading works out of the box.
+At view distance 6, Paper already loads 8 chunks ahead. Walk a few blocks east and Fork will queue the middle three chunks in the ninth row. It stops queuing chunks when ticks take too long.
 
-This generates a square around 0, 0 while the server is empty.
+## Setup
+
+Build with Java 25 using `./gradlew build` or `gradlew.bat build`. Drop `build/libs/fork-0.1.0.jar` into `plugins/` on Paper 26.3 and restart.
+
+Preloading works out of the box. You can tweak walking and flying separately in [config.yml](src/main/resources/config.yml).
+
+## Pregen
 
 ```
-/fork generate world --center 0 0 --radius 2000 --idle-only
+/fork generate world --radius 2000 --idle-only
 /fork status
 ```
 
-Radius is in blocks. Leave out `--idle-only` to keep going with players online. Jobs survive restarts. You can also pause, resume or cancel with `/fork generate <action>`.
+This generates a square around 0, 0 with a radius of 2000 blocks. `--idle-only` pauses the job while someone's online. Jobs survive restarts.
+
+Use `/fork generate <pause|resume|cancel>` to manage a job. All commands require `fork.admin`.
