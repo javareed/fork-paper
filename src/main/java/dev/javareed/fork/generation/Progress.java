@@ -1,6 +1,5 @@
 package dev.javareed.fork.generation;
 
-// A slow chunk holds the checkpoint back, even if later requests have finished.
 final class Progress {
   private final boolean[] done;
   private long saved;

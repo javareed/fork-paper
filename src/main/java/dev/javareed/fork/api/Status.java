@@ -1,6 +1,6 @@
 package dev.javareed.fork.api;
 
-/** The cursor covers contiguous completions. Request counters include all worlds. */
+// the cursor stops at the first gap
 public record Status(
     String world,
     Phase phase,

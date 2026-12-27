@@ -96,7 +96,6 @@ final class Flights {
   void tick(int now, int limit) {
     tick = now;
     recent.tick(now);
-    // Expire stale hints even when this tick has no capacity to start a request.
     if (!flights.isEmpty()) flights.values().removeIf(flight -> now - flight.expires >= 0);
     boolean group = busy();
     int turns = Math.min(32, flights.size());
@@ -112,7 +111,7 @@ final class Flights {
       if (world == null) continue;
       ChunkPos offset;
       if (group) {
-        // A missing column on the route matters more than the far edge of the view.
+        // fill gaps in the route before extending it
         var near = FlightPath.near(flight.vx, flight.vz, path.view());
         if (!world.isChunkLoaded(path.x() + near.x(), path.z() + near.z())) {
           offset = near;

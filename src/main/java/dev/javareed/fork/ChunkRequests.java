@@ -51,9 +51,9 @@ public final class ChunkRequests {
     }
 
     var result = new CompletableFuture<Boolean>();
+    // paper can complete inline
     pending.put(key, result);
     try {
-      // Paper completes on the main thread, sometimes before this call returns.
       world
           .getChunkAtAsync(pos.x(), pos.z(), generate, source == Source.PREPARE)
           .whenComplete(

@@ -40,7 +40,7 @@ public record Area(int x, int z, int width, int height, int stripWidth) {
     return (long) width * height;
   }
 
-  // Walk back and forth in narrow strips so nearby requests share generation work.
+  // snake through each strip to reuse neighbours
   public ChunkPos at(long index) {
     Objects.checkIndex(index, size());
     long full = (long) stripWidth * height;

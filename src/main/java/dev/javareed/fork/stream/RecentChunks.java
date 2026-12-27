@@ -4,7 +4,6 @@ import dev.javareed.fork.ChunkPos;
 import java.util.LinkedHashMap;
 import java.util.UUID;
 
-// Remember hints, never chunks or tickets. Only speculative flight reads use this filter.
 final class RecentChunks {
   private record Key(UUID world, ChunkPos pos) {}
 

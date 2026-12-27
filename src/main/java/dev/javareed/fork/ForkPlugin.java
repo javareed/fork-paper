@@ -26,6 +26,7 @@ public final class ForkPlugin extends JavaPlugin implements Listener {
   private int tick;
   private Streaming streaming;
   private WorkerBudget workers;
+  private WorkerBudget io;
   private boolean pressureSeen;
 
   @Override
@@ -48,7 +49,10 @@ public final class ForkPlugin extends JavaPlugin implements Listener {
       getServer().getPluginManager().disablePlugin(this);
       return;
     }
-    if (getConfig().getBoolean("adaptive-workers", true)) workers = WorkerBudget.open(getLogger());
+    if (getConfig().getBoolean("adaptive-workers", true))
+      workers = WorkerBudget.open(getLogger(), WorkerBudget.Kind.GENERATION);
+    if (getConfig().getBoolean("adaptive-io", true))
+      io = WorkerBudget.open(getLogger(), WorkerBudget.Kind.IO);
     if (settings.warmEntityTypes()) warmEntityTypes();
     streaming =
         new Streaming(
@@ -66,7 +70,7 @@ public final class ForkPlugin extends JavaPlugin implements Listener {
     var world = worlds.getFirst();
     long start = System.nanoTime();
     try {
-      // Paper builds its entity wrappers lazily. createEntity does not spawn the marker.
+      // warm up entity wrappers without spawning anything
       world.createEntity(world.getSpawnLocation(), Marker.class);
       long millis = (System.nanoTime() - start) / 1_000_000;
       if (millis >= 50) getLogger().info("Initialized entity types in " + millis + " ms");
@@ -88,8 +92,13 @@ public final class ForkPlugin extends JavaPlugin implements Listener {
     requests.beginTick(settings.starts(), settings.micros());
     streaming.tick(++tick, throttle.limit());
     boolean online = !getServer().getOnlinePlayers().isEmpty();
-    if (workers != null && tick % 20 == 0) {
-      workers.update((!online && generation.running()) || streaming.busy(), pressureSeen);
+    if (online && tick % 4 == 0) {
+      if (workers != null) workers.sample();
+      if (io != null) io.sample();
+    }
+    if (tick % 20 == 0) {
+      if (workers != null) workers.update(!online && generation.running(), pressureSeen);
+      if (io != null) io.update(false, pressureSeen);
       pressureSeen = false;
     }
     generation.tick(tick, throttle.background(online, settings.onlineLimit()), online);
@@ -124,6 +133,7 @@ public final class ForkPlugin extends JavaPlugin implements Listener {
   @Override
   public void onDisable() {
     if (workers != null) workers.close();
+    if (io != null) io.close();
     if (streaming != null) streaming.close();
     if (generation != null) generation.close();
     requests.close();

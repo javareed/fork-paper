@@ -116,12 +116,8 @@ public final class Streaming implements Fork, Listener, AutoCloseable {
     flights.tick(now, limit);
   }
 
-  public boolean busy() {
-    return flights.busy();
-  }
-
   private void dispatch(int limit) {
-    // Drop cancelled and expired destinations even when Paper is saturated.
+    // deadlines still count while throttled
     for (var target : waiting.toArray(Destination[]::new)) {
       if (tick - target.deadline >= 0)
         target.result.completeExceptionally(new TimeoutException("Preparation timed out"));

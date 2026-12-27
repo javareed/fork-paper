@@ -15,7 +15,6 @@ final class FlightPath {
     return ahead(vx, vz, view, sample * 3);
   }
 
-  // Project onto the leading edge of the square view, then sample centre, left and right.
   static ChunkPos ahead(double vx, double vz, int view, int sample) {
     int distance = view + 1 + sample / 3;
     int side =
