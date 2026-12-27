@@ -1,0 +1,17 @@
+help: '<gray>/fork generate <white>world</white> --radius <white>blocks</white> [--center x z] [--budget 25ms] [--idle-only]'
+conflict: '<gray>A job is already running. Check <white>/fork status</white> first.'
+missing: '<gray>No world named <white><world></white>.'
+start: '<gray>Preparing <white><count></white> chunks in <white><world></white>.'
+status: '<white><world></white> <dark_gray>·</dark_gray> <gray><state> <white><progress></white> <dark_gray>·</dark_gray> <gray><pending> pending <dark_gray>·</dark_gray> <gray>limit <limit>'
+idle: '<gray>No generation job. <white><pending></white> requests in flight.'
+paused: '<gray>Generation paused. Outstanding requests can finish.'
+resumed: '<gray>Generation resumed.'
+cancelled: '<gray>Generation cancelled. Saved terrain stays in the world.'
+unchanged: '<gray>Nothing changed. Check <white>/fork status</white>.'
+timing: '<gray><rate> chunks/s <dark_gray>·</dark_gray> <gray>p95 <white><p95> ms</white> <dark_gray>·</dark_gray> <gray>budget <budget> ms'
+phase:
+  running: running
+  paused: paused
+  waiting_for_world: waiting for world
+  waiting_for_players: waiting for empty server
+  cooling: cooling down

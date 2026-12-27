@@ -1,0 +1,20 @@
+# Fork submits work to Paper. These limits apply across all worlds.
+# Lend Paper spare workers during unattended jobs or group flights.
+# Explicit worker counts in paper-global.yml take precedence.
+adaptive-workers: true
+max-in-flight: 48
+# Generation yields capacity to players and destination requests as soon as someone joins.
+online-generation-limit: 12
+starts-per-tick: 32
+dispatch-micros: 900
+tick-budget-ms: 25
+strip-width: 16
+# Pay Paper's first entity initialization cost at startup. No entity is spawned.
+warm-entity-types: true
+
+# Sample a three-chunk-wide corridor ahead of fast elytra flights.
+# Disable generation here to prefetch only previously visited terrain.
+flight:
+  enabled: true
+  generate: true
+  depth: 3

@@ -1,0 +1,14 @@
+name: Fork
+version: '${version}'
+api-version: '26.3'
+author: javareed
+main: dev.javareed.fork.ForkPlugin
+description: Schedules world generation around the tick budget.
+commands:
+  fork:
+    description: Manage chunk generation
+    permission: fork.admin
+    usage: /fork status
+permissions:
+  fork.admin:
+    default: op
